@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Appointment;
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Queue\SerializesModels;
+
+class AppointmentConfirmed extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(public Appointment $appointment)
+    {
+    }
+
+    public function build(): self
+    {
+        return $this
+            ->subject(__('messages.mail_subject'))
+            ->view('emails.appointment-confirmed');
+    }
+}
